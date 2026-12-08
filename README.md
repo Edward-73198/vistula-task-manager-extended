@@ -1,38 +1,44 @@
-# Task Manager
+# Task Manager Extended
 
 Student ID: 73198
 
-## Repository
-
-https://github.com/Edward-73198/vistula-task-manager
-
 ## Live Application
 
-https://edward-73198.github.io/vistula-task-manager/
+https://edward-73198.github.io/vistula-task-manager-extended/
 
-## Description
+## Database Structure
 
-This project is a Task Manager application created using:
+categories
+- id
+- name
 
-- HTML
-- CSS
-- JavaScript
-- Supabase
-- GitHub Pages
+tasks_extended
+- id
+- title
+- description
+- completed
+- category_id
 
-Features:
+## Relationship
 
-- Display all tasks
-- Add new tasks
-- Edit tasks
-- Mark tasks as completed or incomplete
-- Delete tasks
-- Persistent storage using Supabase PostgreSQL
+Each task belongs to one category.
 
-## Incoming Pull Request
+category_id is a foreign key referencing categories.id.
 
-To be added after collaboration.
+## Example REST Requests
 
-## Outgoing Pull Request
+GET /categories?select=*
 
-To be added after collaboration.
+GET /tasks_extended?select=*
+
+GET /tasks_extended?completed=eq.false
+
+PATCH /tasks_extended?id=eq.1
+
+## Pull Requests
+
+Incoming Pull Request:
+(To be added)
+
+Outgoing Pull Request:
+(To be added)
