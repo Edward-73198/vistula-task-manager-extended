@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Statistics</title>
+</head>
+<body>
+
+    <h1>Task Statistics</h1>
+
+    <p>Implemented by Student ID: 73414</p>
+
+    <button id="refresh-btn">
+        Refresh Statistics
+    </button>
+
+    <h3>Total Tasks: <span id="total">0</span></h3>
+    <h3>Completed Tasks: <span id="completed">0</span></h3>
+    <h3>Incomplete Tasks: <span id="incomplete">0</span></h3>
+    <h3>Completion Percentage: <span id="percentage">0</span>%</h3>
+
+    <h2>Tasks Per Category</h2>
+
+    <ul id="category-stats"></ul>
+
+    <br>
+
+    <a href="index.html">Back to Task Manager</a>
+
+    <script>
+
+        async function loadStatistics() {
+
+            const configResponse =
+                await fetch("config.json");
+
+            const config =
+                await configResponse.json();
+
+            const response = await fetch(
+                `${config.supabaseUrl}/rest/v1/tasks_extended?select=*`,
+                {
+                    headers: {
+                        apikey: config.supabasePublishableKey,
+                        Authorization:
+                            `Bearer ${config.supabasePublishableKey}`
+                    }
+                }
+            );
+
+            const tasks = await response.json();
+
+            const total = tasks.length;
+
+            const completed =
+                tasks.filter(
+                    task => task.completed
+                ).length;
+
+            const incomplete =
+                total - completed;
+
+            const percentage =
+                total === 0
+                ? 0
+                : ((completed / total) * 100)
+                    .toFixed(2);
+
+            document.getElementById("total")
+                .textContent = total;
+
+            document.getElementById("completed")
+                .textContent = completed;
+
+            document.getElementById("incomplete")
+                .textContent = incomplete;
+
+            document.getElementById("percentage")
+                .textContent = percentage;
+
+            let university = 0;
+            let work = 0;
+            let personal = 0;
+
+            tasks.forEach(task => {
+
+                if (task.category_id == 1)
+                    university++;
+
+                if (task.category_id == 2)
+                    work++;
+
+                if (task.category_id == 3)
+                    personal
