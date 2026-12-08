@@ -12,7 +12,7 @@ async function loadConfig() {
 async function loadTasks() {
     try {
         const response = await fetch(
-            `${config.supabaseUrl}/rest/v1/tasks?select=*`,
+            `${config.supabaseUrl}/rest/v1/tasks_extended?select=*`,
             {
                 headers: {
                     apikey: config.supabasePublishableKey,
@@ -27,6 +27,13 @@ async function loadTasks() {
         taskList.innerHTML = "";
 
         tasks.forEach(task => {
+
+            let categoryName = "Unknown";
+
+            if (task.category_id == 1) categoryName = "University";
+            if (task.category_id == 2) categoryName = "Work";
+            if (task.category_id == 3) categoryName = "Personal";
+
             const taskDiv = document.createElement("div");
 
             taskDiv.className = "task-item";
@@ -35,6 +42,7 @@ async function loadTasks() {
             taskDiv.innerHTML = `
                 <h3 class="task-title">${task.title}</h3>
                 <p class="task-description">${task.description || ""}</p>
+                <p>Category: ${categoryName}</p>
                 <p class="task-status">
                     ${task.completed ? "Completed" : "Incomplete"}
                 </p>
@@ -63,10 +71,12 @@ function setupForm() {
 
         const title = document.getElementById("task-title").value;
         const description = document.getElementById("task-description").value;
+        const category_id = document.getElementById("task-category").value;
 
         if (editingTaskId === null) {
+
             await fetch(
-                `${config.supabaseUrl}/rest/v1/tasks`,
+                `${config.supabaseUrl}/rest/v1/tasks_extended`,
                 {
                     method: "POST",
                     headers: {
@@ -78,13 +88,16 @@ function setupForm() {
                     body: JSON.stringify({
                         title,
                         description,
-                        completed: false
+                        completed: false,
+                        category_id
                     })
                 }
             );
+
         } else {
+
             await fetch(
-                `${config.supabaseUrl}/rest/v1/tasks?id=eq.${editingTaskId}`,
+                `${config.supabaseUrl}/rest/v1/tasks_extended?id=eq.${editingTaskId}`,
                 {
                     method: "PATCH",
                     headers: {
@@ -94,7 +107,8 @@ function setupForm() {
                     },
                     body: JSON.stringify({
                         title,
-                        description
+                        description,
+                        category_id
                     })
                 }
             );
@@ -109,15 +123,18 @@ function setupForm() {
 }
 
 function editTask(task) {
+
     document.getElementById("task-title").value = task.title;
     document.getElementById("task-description").value = task.description || "";
+    document.getElementById("task-category").value = task.category_id;
 
     editingTaskId = task.id;
 }
 
 async function toggleTask(task) {
+
     await fetch(
-        `${config.supabaseUrl}/rest/v1/tasks?id=eq.${task.id}`,
+        `${config.supabaseUrl}/rest/v1/tasks_extended?id=eq.${task.id}`,
         {
             method: "PATCH",
             headers: {
@@ -135,8 +152,9 @@ async function toggleTask(task) {
 }
 
 async function deleteTask(id) {
+
     await fetch(
-        `${config.supabaseUrl}/rest/v1/tasks?id=eq.${id}`,
+        `${config.supabaseUrl}/rest/v1/tasks_extended?id=eq.${id}`,
         {
             method: "DELETE",
             headers: {
