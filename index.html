@@ -3,15 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Task Manager</title>
+    <title>Task Manager Extended</title>
 </head>
 <body>
 
-    <h1>Task Manager</h1>
+    <h1>Task Manager Extended</h1>
 
     <p id="student-id">73198</p>
 
     <form id="task-form">
+
         <input
             id="task-title"
             type="text"
@@ -25,9 +26,16 @@
             placeholder="Task Description"
         >
 
+        <select id="task-category">
+            <option value="1">University</option>
+            <option value="2">Work</option>
+            <option value="3">Personal</option>
+        </select>
+
         <button id="task-submit" type="submit">
             Add Task
         </button>
+
     </form>
 
     <div id="status-message"></div>
@@ -36,6 +44,12 @@
 
     <a id="contribution-link" href="contribution.html">
         Contribution Page
+    </a>
+
+    <br><br>
+
+    <a href="statistics.html">
+        Statistics Page
     </a>
 
     <script src="app.js"></script>
